@@ -13,9 +13,9 @@ namespace Findort;
  */
 final class Findort
 {
-    public const VERSION = '1.0.1';
+    public const VERSION = '1.0.2';
 
-    public const DEFAULT_BASE_URL = 'https://api.findort.com';
+    public const DEFAULT_BASE_URL = 'https://api.findort.ch';
 
     /** @var null|callable(string, array<string, string>): array{0: int, 1: string} */
     private $transport;
