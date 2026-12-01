@@ -5,14 +5,14 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Geocoding and address search on OpenStreetMap: a tiny PHP client for the
-[Findort](https://findort.com) API. PHP 8.1 or newer, no dependencies (uses `ext-curl` when it is
+[Findort](https://findort.ch) API. PHP 8.1 or newer, no dependencies (uses `ext-curl` when it is
 there, otherwise `file_get_contents`).
 
-> **Deutsch:** Offizielle PHP-Library für die [Findort](https://findort.com)-API: Adressen und
+> **Deutsch:** Offizielle PHP-Library für die [Findort](https://findort.ch)-API: Adressen und
 > Orte suchen und Koordinaten auflösen. Die Dokumentation auf Deutsch steht auf
-> [findort.com](https://findort.com).
+> [findort.ch](https://findort.ch).
 
-You need a secret API key (`sk_…`) from [findort.com](https://findort.com). Keep it on the server.
+You need a secret API key (`sk_…`) from [findort.ch](https://findort.ch). Keep it on the server.
 
 ## Install
 
@@ -45,7 +45,7 @@ try {
 
 | Option | Default | |
 |---|---|---|
-| `baseUrl` | `https://api.findort.com` | |
+| `baseUrl` | `https://api.findort.ch` | |
 | `lang` | none | language of results: `de`, `fr`, `it`, `en` |
 | `country` | none | `'ch'` or `['ch', 'li']` |
 | `timeout` | `8.0` | seconds |

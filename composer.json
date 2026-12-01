@@ -4,14 +4,14 @@
     "type": "library",
     "license": "MIT",
     "keywords": ["geocoding", "address", "autocomplete", "openstreetmap", "reverse-geocoding", "switzerland"],
-    "homepage": "https://findort.com",
+    "homepage": "https://findort.ch",
     "authors": [
-        { "name": "Kramer Multimedia Solutions", "homepage": "https://findort.com" }
+        { "name": "Kramer Multimedia Solutions", "homepage": "https://findort.ch" }
     ],
     "support": {
         "issues": "https://github.com/Findort/findort-php/issues",
         "source": "https://github.com/Findort/findort-php",
-        "docs": "https://findort.com",
+        "docs": "https://findort.ch",
         "security": "https://github.com/Findort/findort-php/security/policy"
     },
     "require": {
