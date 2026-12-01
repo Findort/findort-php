@@ -1,0 +1,9 @@
+parameters:
+    level: 5
+    paths:
+        - src
+    ignoreErrors:
+        # Fallback for PHP < 8.4, where http_get_last_response_headers() does not exist yet.
+        -
+            identifier: nullCoalesce.variable
+            path: src/Findort.php

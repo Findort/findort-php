@@ -1,0 +1,8 @@
+# Keep the Composer package small: only src/, composer.json, README, LICENSE and CHANGELOG.
+/.github            export-ignore
+/tests              export-ignore
+/scripts            export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/phpstan.neon.dist  export-ignore
+/RELEASING.md       export-ignore
