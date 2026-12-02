@@ -6,6 +6,8 @@ All notable changes to this package. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 - `minLength` option (constructor or per call): `search` and `geocode` return `[]` without a
   request for queries shorter than that. Off by default.
@@ -21,5 +23,6 @@ First release.
 - The client never follows redirects (`redirect_refused`), so the key cannot travel to another address.
 - Options per call (`lang`, `country`) win over the defaults from the constructor.
 
-[Unreleased]: https://github.com/Findort/findort-php/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Findort/findort-php/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Findort/findort-php/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Findort/findort-php/releases/tag/v1.0.0
