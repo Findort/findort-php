@@ -49,10 +49,14 @@ try {
 | `lang` | none | language of results: `de`, `fr`, `it`, `en` |
 | `country` | none | `'ch'` or `['ch', 'li']` |
 | `timeout` | `8.0` | seconds |
+| `minLength` | `0` (off) | `search` and `geocode` return `[]` without a request for shorter queries, e.g. `3` when you proxy search as you type |
 | `transport` | curl or streams | `fn (string $url, array $headers): array{int, string}`, e.g. for tests |
 
-Per call: `limit`, `lang`, `country`, `near`, `bbox`, `types` (search) and `limit`, `lang`,
+Per call: `limit`, `lang`, `country`, `near`, `bbox`, `types`, `minLength` (search) and `limit`, `lang`,
 `radius`, `types` (reverse). Options per call win over the defaults from the constructor.
+
+For search as you type, debounce in the browser (wait about 200 ms after the last keystroke)
+and set `minLength` to 3: one or two letters cost a request each and rarely find the right place.
 
 ### Results
 

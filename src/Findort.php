@@ -13,7 +13,7 @@ namespace Findort;
  */
 final class Findort
 {
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.1.0';
 
     public const DEFAULT_BASE_URL = 'https://api.findort.ch';
 
@@ -21,7 +21,7 @@ final class Findort
     private $transport;
 
     /**
-     * @param array{baseUrl?: string, lang?: string, country?: string|list<string>, timeout?: float, transport?: callable} $options
+     * @param array{baseUrl?: string, lang?: string, country?: string|list<string>, timeout?: float, minLength?: int, transport?: callable} $options
      */
     public function __construct(
         private readonly ?string $key = null,
@@ -31,13 +31,19 @@ final class Findort
     }
 
     /**
-     * Search places by text.
+     * Search places by text. Queries shorter than `minLength` characters (trimmed) return []
+     * without a request, which saves requests when you proxy search as you type.
      *
-     * @param array{limit?: int, lang?: string, country?: string|list<string>, near?: array{0: float, 1: float}|string, bbox?: list<float>|string, types?: list<string>|string} $options
+     * @param array{limit?: int, lang?: string, country?: string|list<string>, near?: array{0: float, 1: float}|string, bbox?: list<float>|string, types?: list<string>|string, minLength?: int} $options
      * @return list<Place>
      */
     public function search(string $q, array $options = []): array
     {
+        $min = (int) ($options['minLength'] ?? $this->options['minLength'] ?? 0);
+        unset($options['minLength']);
+        if (mb_strlen(trim($q)) < max(1, $min)) {
+            return [];
+        }
         // Per-call options win over the defaults from the constructor; q always comes from the argument.
         return $this->get('/v1/search', ['q' => $q] + $options + [
             'lang' => $this->options['lang'] ?? null,
