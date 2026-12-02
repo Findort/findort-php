@@ -43,6 +43,20 @@ parse_str(parse_url($seen[2][0], PHP_URL_QUERY), $q3);
 check('reverse lang per call', $q3['lang'] === 'fr');
 check('distance Bern–Zürich ~95 km', abs((new \Findort\Location(46.948, 7.447))->distanceTo(new \Findort\Location(47.377, 8.540)) - 95) < 3);
 
+$short = [];
+$o2 = new Findort(null, ['minLength' => 3, 'transport' => function (string $url) use (&$short) {
+    $short[] = $url;
+    return [200, json_encode(['results' => []])];
+}]);
+$o2->search('Be ');
+$o2->search('  ');
+check('minLength skips short queries', $short === []);
+$o2->search('Bär');
+check('minLength counts characters, not bytes', count($short) === 1);
+$o2->search('Au', ['minLength' => 1]);
+parse_str(parse_url($short[1], PHP_URL_QUERY), $q4);
+check('minLength per call wins and is not sent', count($short) === 2 && !isset($q4['minLength']));
+
 $err = new Findort(null, ['transport' => $fake(429, ['error' => ['code' => 'rate_limited', 'message' => 'slow']])]);
 try {
     $err->search('x');
