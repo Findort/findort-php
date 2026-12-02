@@ -1,4 +1,4 @@
-# Creates the GitHub Release when a tag v<version> is pushed, e.g. v1.0.2.
+# Creates the GitHub Release when a tag v<version> is pushed, e.g. v1.0.0.
 # The tag must match Findort::VERSION. Packagist reads new tags by itself
 # (GitHub integration of the Packagist account), Composer takes the version from the tag.
 
